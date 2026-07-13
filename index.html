@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>餐飲服務丙級術科練習系統</title>
+  <style>
+    :root{
+      --bg:#f5f7fb;--card:#fff;--text:#1f2937;--muted:#6b7280;--primary:#2563eb;--danger:#dc2626;--border:#dbe3ee;--soft:#eef4ff;
+    }
+    *{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC",sans-serif;background:var(--bg);color:var(--text)}
+    .wrap{max-width:900px;margin:0 auto;padding:16px}.hero{background:linear-gradient(135deg,#1d4ed8,#60a5fa);color:#fff;padding:24px;border-radius:20px;margin-bottom:16px}
+    .hero h1{margin:0 0 8px;font-size:28px}.hero p{margin:0;opacity:.92}.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 5px 18px rgba(31,41,55,.05)}
+    label{font-weight:700;display:block;margin-bottom:8px}.input,.select,.note{width:100%;padding:12px;border:1px solid var(--border);border-radius:10px;font-size:16px;background:#fff}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tab{padding:14px;border:2px solid var(--border);background:#fff;border-radius:12px;font-weight:800;font-size:17px;cursor:pointer}.tab.active{border-color:var(--primary);background:var(--soft);color:var(--primary)}
+    .question-list{display:grid;gap:10px;margin-top:12px}.qbtn{padding:14px;border:1px solid var(--border);background:#fff;border-radius:12px;text-align:left;font-weight:700;cursor:pointer}.qbtn.active{background:#e8f0ff;border-color:#6ea0ff;color:#1749a5}
+    .sticky{position:sticky;top:8px;z-index:50;background:#fff;border:1px solid var(--border);border-radius:14px;padding:12px 16px;margin-bottom:14px;display:flex;justify-content:space-between;gap:10px;align-items:center;box-shadow:0 8px 24px rgba(31,41,55,.08)}
+    .score{font-size:22px;font-weight:900;color:var(--danger)}.item{border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:10px;background:#fff}.item.selected{border-color:#93b4ff;background:#f7faff}.item-head{display:flex;gap:12px;align-items:flex-start}.item-num{width:30px;height:30px;border-radius:50%;background:#eef2f7;display:flex;align-items:center;justify-content:center;font-weight:800;flex:0 0 auto}.item-text{flex:1}.points{font-weight:900;color:var(--danger);white-space:nowrap}
+    .checkrow{display:flex;gap:10px;align-items:center}.checkrow input{width:22px;height:22px}.counter{display:flex;align-items:center;gap:10px;margin-top:12px}.counter button{width:42px;height:42px;border:none;border-radius:10px;background:#e7eefc;font-size:24px;font-weight:900;cursor:pointer}.counter span{min-width:42px;text-align:center;font-size:20px;font-weight:900}
+    .subs{margin-top:12px;display:grid;gap:8px}.sub{display:flex;gap:8px;align-items:flex-start;padding:10px;background:#f8fafc;border-radius:10px}.sub input{width:20px;height:20px;margin-top:2px}.note{margin-top:10px;min-height:70px;resize:vertical}.actions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.btn{border:none;border-radius:12px;padding:13px 18px;font-size:16px;font-weight:800;cursor:pointer}.btn-primary{background:var(--primary);color:#fff}.btn-secondary{background:#e5e7eb;color:#111827}.btn-danger{background:#fee2e2;color:#991b1b}
+    .progress{display:flex;gap:8px;overflow-x:auto;margin-bottom:12px;padding:4px 0}.step{flex:1;min-width:70px;text-align:center;padding:9px 8px;border-radius:999px;background:#e5e7eb;color:#4b5563;font-size:13px;font-weight:800}.step.done{background:#dcfce7;color:#166534}.step.current{background:#dbeafe;color:#1d4ed8;border:1px solid #93c5fd}
+    .question-summary{border:1px solid var(--border);border-radius:14px;padding:14px;margin:12px 0;background:#fff}.question-summary h4{margin:0 0 8px}.question-summary .qscore{font-weight:900;color:var(--danger);margin-bottom:8px}
+    .hidden{display:none}.result h2{margin-top:0}.result-score{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:14px 0}.result-box{background:#f8fafc;border:1px solid var(--border);border-radius:12px;padding:16px;text-align:center}.result-box strong{display:block;font-size:30px;margin-top:6px}.deduction-list{padding-left:20px}.deduction-list li{margin-bottom:10px}.small{font-size:14px;color:var(--muted)}
+    .review-box{border:1px solid var(--border);border-radius:14px;padding:16px;margin:14px 0;background:#fff}.review-box h3{margin:0 0 10px}.status-pass{background:#ecfdf5;border-color:#86efac}.status-warn{background:#fff7ed;border-color:#fdba74}.status-fail{background:#fef2f2;border-color:#fca5a5}.status-title{font-size:20px;font-weight:900;margin-bottom:6px}.review-list{margin:8px 0 0;padding-left:22px}.review-list li{margin:8px 0}.rule-note{background:#eef4ff;border:1px solid #bfdbfe;border-radius:12px;padding:12px;margin:12px 0}.improve-item{padding:12px;border-left:4px solid var(--primary);background:#f8fafc;border-radius:8px;margin:8px 0}.improve-item strong{display:block;margin-bottom:4px}
+    @media(max-width:640px){.grid{grid-template-columns:1fr}.hero{padding:20px}.hero h1{font-size:23px}.sticky{top:4px;align-items:center;flex-direction:row}.sticky>div:first-child{min-width:0}.sticky>div:last-child{flex:0 0 auto}.result-score{grid-template-columns:1fr 1fr}.wrap{padding:10px}.card{padding:13px}.actions{display:grid;grid-template-columns:1fr}.actions .btn{width:100%;min-height:48px}.score{font-size:24px}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <section class="hero"><div class="hero-badge">術科練習工具</div><h1>餐飲服務丙級術科練習系統</h1><p>由檢核人依序勾選扣分項目，完成後統一查看總扣分、各題明細與練習改進方向。</p></section>
+
+  <section id="setup" class="card">
+    <div class="grid">
+      <div><label for="studentName">學生姓名</label><input id="studentName" class="input" placeholder="請輸入姓名"></div>
+      <div><label for="evaluatorName">檢核人姓名（選填）</label><input id="evaluatorName" class="input" placeholder="請輸入檢核人"></div>
+    </div>
+    <label style="margin-top:16px">選擇技能項</label>
+    <div class="tabs"><button class="tab active" data-skill="chinese">中餐廳技能項</button><button class="tab" data-skill="western">西餐廳技能項</button></div>
+    <div class="small" style="margin-top:12px">選擇技能項後，系統會依序進行該技能項的所有題目，最後統一顯示結果。</div>
+    <div class="actions"><button id="startBtn" class="btn btn-primary">開始評分</button></div>
+  </section>
+
+  <section id="scoring" class="hidden">
+    <div id="progress" class="progress"></div>
+    <div class="sticky"><div><div id="currentTitle" style="font-weight:900"></div><div class="small">本題計入扣分：<span id="questionScore">0 分</span>／上限 <span id="questionMax">0 分</span></div><div id="questionRawNote" class="small hidden"></div></div><div style="text-align:right"><div class="small">累積計入扣分</div><div id="liveScore" class="score">0 分</div></div></div>
+    <div id="items"></div>
+    <div class="actions"><button id="prevBtn" class="btn btn-secondary">上一題</button><button id="nextBtn" class="btn btn-primary">前往下一個項目</button></div>
+  </section>
+
+  <section id="result" class="card result hidden">
+    <h2>完整評分結果</h2>
+    <div id="resultMeta"></div>
+    <div class="result-score">
+      <div class="result-box">總扣分<strong id="resultDeduction">0</strong></div>
+      <div class="result-box">總得分<strong id="resultFinal">0</strong></div>
+      <div class="result-box">平均分數<strong id="resultAverage">0</strong></div>
+    </div>
+    <div class="rule-note">
+      <strong>檢定及格規則：</strong>九題總扣分超過 400 分（不含 400 分），或中餐／西餐任一技能項扣分超過 200 分（不含 200 分），即為不及格。
+    </div>
+    <div id="passStatus" class="review-box"></div>
+    <h3>各題扣分總結</h3>
+    <div id="resultList"></div>
+    <div id="practiceReview" class="review-box"></div>
+    <div class="actions"><button id="editBtn" class="btn btn-secondary">返回最後一題修改</button><button id="restartBtn" class="btn btn-primary">重新開始</button></div>
+  </section>
+  <footer class="footer">本系統供餐飲服務丙級術科練習使用，實際成績仍以正式檢定規定與監評結果為準。</footer>
+</div>
+<script>
+const data = {
+  chinese: [
+    {id:'c1',title:'第一題：前置作業',max:130,items:[
+      ['未正確滾動圓桌或行進間妨礙他人工作進行。',10],['未正確架設圓桌、桌腳未定位方正。',10,true],['架設圓桌後，未確實定位卡榫。',30],['準備備品及布品前，未清洗、擦拭雙手。',5],['未使用長方托盤往來公共取材區運送物品。',10],['未正確操持長方托盤上肩。',10],['將圓托盤置於長托盤上方取用備品。',10],['未選擇正確之餐桌檯布。',10],['未正確擦拭或檢視餐具及杯器皿。',5,true],['鋪設檯布之動作不正確或不優雅。',5],['檯布鋪設完成後，檯布為反面或四周下擺不平均，未達美觀。',10,true],['架設轉檯未達標準定位。',10],['餐具備品作業過程中，未能盡量保持安靜。',10],['作業過程中工作檯凌亂或餐具備品掉落地面。',5,true],['拿取餐具時，未達安全衛生標準。',15],['準備備品及操作過程中未以正面朝向客人。',20],
+      {text:'餐具備品準備超過足夠完成測試量。',points:10,subs:['布巾類','瓷器類','玻璃類','金屬類','其他']},
+      {text:'餐具備品準備款式或數量不足。',points:10,subs:['布巾類','瓷器類','玻璃類','金屬類','其他']},
+      {text:'前置作業時間到，未完成之工作項目。',points:10,subs:['架設圓桌','檯布鋪設','架設轉檯','裝套轉檯套','杯器皿擦拭','口布摺疊','其他']},
+      {text:'違反安全、衛生及其他相關事項。',points:5,repeat:true,note:true}
+    ]},
+    {id:'c2',title:'第二題：中式餐桌擺設',max:150,items:[
+      ['餐桌擺設前，未清洗、擦拭雙手。',5],['未使用長方托盤往來公共取材區運送物品。',10],['未正確操持長方托盤上肩。',10],['服務檯至圓桌間，未使用圓托盤。',10],['服務檯至圓桌間，未正確操持圓托盤。',10],['擺設作業過程中，未能盡量保持安靜。',10],['作業過程中工作檯凌亂或餐具備品掉落地面。',5,true],['擺設、拿取餐具時，未達安全衛生標準。',15],['未能以圓盤定位，依序擺設餐具。',20],
+      {text:'擺設成品未達整體美觀。',points:20,subs:['口布','餐具間距不均','圓盤定位不正','檯布鋪設不平整']},
+      {text:'未依題意布置妥當者。',points:20,subs:['完成之口布為反面','完成之口布數量不足','圓盤','筷架','湯匙筷架','口湯碗','筷子','瓷湯匙','茶杯','白酒杯','高飛球杯','餐椅','醬油、醋瓶組']},
+      {text:'在應檢時間內未完成作業要求者。',points:20,subs:['圓盤','筷架','湯匙筷架','口湯碗','筷子','瓷湯匙','茶杯','白酒杯','高飛球杯','餐椅','醬油、醋瓶組']},
+      {text:'違反安全、衛生及其他相關事項。',points:5,repeat:true,note:true}
+    ]},
+    {id:'c3',title:'第三題：服務流程',max:150,items:[
+      ['未使用長方托盤往來公共取材區運送物品。',10],['未正確操持長方托盤上肩。',10],['未使用圓托盤往來服務檯至餐桌間運送物品。',10],['未正確操持圓托盤往來服務檯至餐桌間。',10],['拿取餐具時，未達安全衛生標準。',10],['服務茶水或口布時無口語服務。',10,true],['服務茶水或分菜時，未正確站立於服務位置。',10,true],['服務茶水或上菜時，未順向依序服務。',10,true],['茶水服務時，未以服務巾托壺。',5],['茶杯內水量不均勻或份量未達標準。',5],['整理後的口布放置位置不正確。',5],['秀菜時未介紹菜名。',5],['未能正確或熟練使用服務叉匙。',5],['茶水服務或分菜過程造成檯布或服務檯髒汙。',5,true],['未將菜盤／湯盅內菜餚完全分派給客人。',20],['分至骨盤或湯包盅的菜餚不均勻。',20],['上菜時，未正確服務主賓位置。',5],['服務餐點時，手指碰觸骨盤／口湯碗內緣。',20],
+      {text:'應檢時間到未完成作業要求者。',points:20,subs:['倒水服務','拆口布服務','秀菜服務','分菜服務','上菜服務']},
+      {text:'違反安全、衛生及其他相關事項。',points:5,repeat:true,note:true}
+    ]},
+    {id:'c4',title:'第四題：備品復歸',max:70,items:[
+      ['善後作業過程凌亂。',10],['未按規定處理骨盤或口湯碗內剩餘菜餚。',10],['未使用圓托盤往來服務檯至餐桌間運送物品。',10],['未正確操持圓托盤往來服務檯至餐桌間。',10],['未使用長方托盤往來公共取材區運送物品。',10],['未正確操持長方托盤上肩。',10],['進行收善工作，未顧及人或物之安全。',10],
+      {text:'未將用材器具正確歸回公共取材區或原定位。',points:5,subs:['布巾類（分類、成捆）','餐具類','轉檯','餐椅未堆成一疊']},
+      ['在應檢時間內未完成本題。',70],{text:'違反安全、衛生及其他相關事項。',points:5,repeat:true,note:true}
+    ]}
+  ],
+  western: [
+    {id:'w5',title:'第五題：服務檯布置',max:70,items:[
+      ['搬運工作檯行進間，妨礙他人工作進行。',5],['架設工作檯時傷及人或物。',5],['未正確檢查服務檯之桌腳及其穩定度。',5],['完成之服務檯，未確實定位卡榫。',30],['準備備品及布品前，未清洗、擦拭雙手。',5],['未使用長方托盤往來公共取材區運送物品。',10],['未正確操持長方托盤上肩。',10],['未選擇正確之服務檯檯布。',5],['未正確固定檯布或固定之方式損傷設備。',5],['取用桌裙未正確進行桌圍之量測。',5],['固定桌裙針距不在15～20公分之間。',5],['布置過程中，桌裙掉落地面未立即拾起。',5],['完成桌裙別製後，未檢視服務檯全面之安全性。',5],['完成之服務檯未達整體美觀。',10],['完成之服務檯檯布為錯誤尺寸。',20],['完成之檯布或桌裙呈反面。',20],['應檢時間到超過足夠完成測試量。',10],{text:'違反安全、衛生及其他相關事項。',points:5,repeat:true,note:true},['在應檢時間內本題服務檯布置已達1/2以上，但未完成本題。',20],['在應檢時間內本題服務檯布置未達1/2。',70]
+    ]},
+    {id:'w6',title:'第六題：前置作業',max:130,items:[
+      ['準備備品及布品前，未清洗、擦拭雙手。',5],['未使用長方托盤往來公共取材區運送物品。',10],['未正確操持長方托盤上肩。',10],['將圓托盤置於長托盤上方取用備品。',10],['未選擇正確之餐桌檯布。',10],['未正確逐一擦拭或檢視餐具及杯器皿。',20],['餐具備品作業過程中，未能盡量保持安靜。',10],['作業過程中工作檯凌亂或餐具備品掉落地面。',5,true],['拿取餐具時，未達安全衛生標準。',15],['準備備品及操作過程中未以正面朝向客人。',20],
+      {text:'餐具備品準備超過足夠完成測試量。',points:10,subs:['布巾類','瓷器類','玻璃類','金屬類','其他']},
+      {text:'餐具備品準備款式或數量不足。',points:10,subs:['布巾類','瓷器類','玻璃類','金屬類','其他']},
+      {text:'前置作業時間到，未完成之工作項目。',points:10,subs:['杯器皿擦拭','口布摺疊','其他']},
+      {text:'違反安全、衛生及其他相關事項。',points:5,repeat:true,note:true}
+    ]},
+    {id:'w7',title:'第七題：西式餐桌擺設',max:120,items:[
+      ['搬運四方餐桌行進間，妨礙他人工作進行。',5],['架設四方餐桌時傷及人或物。',5],['架設四方餐桌後，未檢查桌腳及其穩定度。',5],['準備備品及布品前，未清洗、擦拭雙手。',5],['未使用長方托盤往來公共取材區運送物品。',10],['未正確操持長方托盤上肩。',10],['服務檯至四方餐桌間，未使用圓托盤。',10],['服務檯至四方餐桌間，未正確操持圓托盤。',10],['擺設作業過程中，未能盡量保持安靜。',10],['未能以展示盤定位，依序擺設餐具。',20],['作業過程中工作檯凌亂或餐具備品掉落地面。',5,true],['擺設、拿取餐具時，未達安全衛生標準。',15],
+      {text:'擺設成品未達整體美觀。',points:10,subs:['口布','餐具間距不均','展示盤定位不正','檯布鋪設不平整']},
+      {text:'未依題意布置妥當者。',points:20,subs:['完成之檯布為反面','完成之檯布尺寸錯誤','完成之口布為反面','完成之口布數量不足','口布','展示盤','餐刀','餐叉','牛排刀','魚刀','魚叉','沙拉刀','沙拉叉','圓湯匙','橢圓湯匙','餐匙','圓盤（B.B Plate）','奶油刀','田螺夾','田螺叉','蠔叉','點心叉','點心匙','水杯','紅酒杯','白酒杯','餐椅','花瓶','胡椒、鹽罐']},
+      {text:'在應檢時間內未完成作業要求者。',points:20,subs:['口布','展示盤','餐刀','餐叉','牛排刀','魚刀','魚叉','沙拉刀','沙拉叉','圓湯匙','橢圓湯匙','餐匙','圓盤（B.B Plate）','奶油刀','田螺夾','田螺叉','蠔叉','點心叉','點心匙','水杯','紅酒杯','白酒杯','餐椅','花瓶','胡椒、鹽罐']},
+      {text:'違反安全、衛生及其他相關事項。',points:5,repeat:true,note:true}
+    ]},
+    {id:'w8',title:'第八題：服務流程',max:130,items:[
+      ['未使用長方托盤往來公共取材區運送物品。',10],['未正確操持長方托盤上肩。',10],['未使用圓托盤往來服務檯至四方餐桌間運送物品。',10],['未正確操持圓托盤往來服務檯至餐桌間。',10],['服務水或口布時無口語服務。',10,true],['服務水或葡萄酒時，未正確站立於服務位置。',5,true],['水杯內水量不均勻或份量未達標準。',5],['整理後的口布放置位置不正確。',5],['取用錯誤葡萄酒。',50],['從冰酒桶取用白酒時，未以服務巾擦拭酒瓶。',5],['秀酒、倒酒時未正確服務主人或進行口語服務。',10,true],['未正確或熟練使用開酒器。',5],['切割葡萄酒瓶錫箔時，造成切口不整齊美觀。',5],['開葡萄酒時未正確或適時使用服務巾。',5],['開紅酒時或倒酒時，酒標未正向客人。',5],['開白酒時，酒瓶未置於冰酒桶內。',10],['拔軟木酒塞時，造成軟木酒塞斷裂。',10],['試酒服務時，未呈獻軟木塞給客人。',5],['未正確服務試酒對象。',5],['試酒的容量未達或超過30ml以上。',5],['倒葡萄酒時未正確服務主賓位置。',5],['未正確服務白／紅葡萄酒容量。',5],['倒酒時酒液滴落桌面。',5],['派送奶油，標籤未正向客人。',5],['未先派送奶油再服務麵包。',5],['未能正確或熟練使用服務叉匙派送麵包。',5,true],['未能派送正確款式麵包。',5],
+      {text:'應檢時間到未完成作業要求者。',points:20,subs:['倒水服務','拆口布服務','葡萄酒服務','奶油／麵包服務']},
+      {text:'違反安全、衛生及其他相關事項。',points:5,repeat:true,note:true}
+    ]},
+    {id:'w9',title:'第九題：備品復歸',max:50,items:[
+      ['善後作業過程凌亂。',10],['未使用圓托盤往來服務檯至餐桌間運送物品。',10],['未正確操持圓托盤往來服務檯至餐桌間。',10],['未使用長方托盤往來公共取材區運送物品。',10],['未正確操持長方托盤上肩。',10],['收善餐桌時，未顧及人或物之安全。',10],
+      {text:'未將用材器具正確歸回公共取材區或原定位。',points:5,subs:['布巾類（分類、成捆）','餐具類','方桌','餐椅','其他']},
+      ['在應檢時間內未完成本題。',50],{text:'違反安全、衛生及其他相關事項。',points:5,repeat:true,note:true}
+    ]}
+  ]
+};
+let skill='chinese', currentQuestionIndex=0, current=null;
+let allStates=[];
+const $=s=>document.querySelector(s);
+function normalizeItem(raw){if(Array.isArray(raw))return {text:raw[0],points:raw[1],repeat:!!raw[2]};return raw}
+function newQuestionState(question){return question.items.map(raw=>{const item=normalizeItem(raw);return {item,checked:false,count:0,subs:(item.subs||[]).map(()=>false),note:''}})}
+function initializeAssessment(){allStates=data[skill].map(newQuestionState);currentQuestionIndex=0;loadQuestion()}
+function itemDeduction(s){return s.item.subs?s.subs.filter(Boolean).length*s.item.points:(s.item.repeat?s.count*s.item.points:(s.checked?s.item.points:0))}
+function questionRaw(index){return allStates[index].reduce((sum,s)=>sum+itemDeduction(s),0)}
+function questionDeduction(index){return Math.min(questionRaw(index),data[skill][index].max)}
+function questionScore(index){return Math.max(0,100-questionDeduction(index))}
+function renderProgress(){const box=$('#progress');box.innerHTML='';data[skill].forEach((q,i)=>{const el=document.createElement('div');el.className='step'+(i<currentQuestionIndex?' done':'')+(i===currentQuestionIndex?' current':'');el.textContent=i<currentQuestionIndex?`✓ 第${i+1}題`:`第${i+1}題`;box.appendChild(el)})}
+function updateLive(){const raw=questionRaw(currentQuestionIndex);const currentDeduction=questionDeduction(currentQuestionIndex);const max=current.max;const cumulativeDeduction=data[skill].reduce((sum,_,i)=>sum+questionDeduction(i),0);$('#questionScore').textContent=`${currentDeduction} 分`;$('#questionMax').textContent=`${max} 分`;const rawNote=$('#questionRawNote');if(raw>max){rawNote.textContent=`原始勾選扣分 ${raw} 分，依規定本題最多計入 ${max} 分`;rawNote.classList.remove('hidden')}else{rawNote.textContent='';rawNote.classList.add('hidden')}$('#liveScore').textContent=`${cumulativeDeduction} 分`;document.querySelectorAll('.item').forEach((el,i)=>{const s=allStates[currentQuestionIndex][i],active=s.checked||s.count>0||s.subs.some(Boolean);el.classList.toggle('selected',active)})}
+function loadQuestion(){current=data[skill][currentQuestionIndex];renderProgress();$('#currentTitle').textContent=`${skill==='chinese'?'中餐廳技能項':'西餐廳技能項'}｜${current.title}`;renderItems();$('#prevBtn').style.display=currentQuestionIndex===0?'none':'inline-block';$('#nextBtn').textContent=currentQuestionIndex===data[skill].length-1?'完成評分':'前往下一個項目';window.scrollTo({top:0,behavior:'smooth'})}
+function renderItems(){const state=allStates[currentQuestionIndex],box=$('#items');box.innerHTML='';state.forEach((s,i)=>{const it=s.item,div=document.createElement('div');div.className='item';let control='';if(it.subs){control=`<div class="subs">${it.subs.map((x,j)=>`<label class="sub"><input type="checkbox" data-sub="${j}" ${s.subs[j]?'checked':''}><span>${x}（-${it.points}）</span></label>`).join('')}</div>`}else if(it.repeat){control=`<div class="counter"><button data-op="minus">−</button><span class="count">${s.count}</span><button data-op="plus">＋</button><span class="small">每次扣 ${it.points} 分</span></div>`}else{control=`<label class="checkrow"><input type="checkbox" data-check ${s.checked?'checked':''}><span>有扣分請勾選</span></label>`}
+    div.innerHTML=`<div class="item-head"><div class="item-num">${i+1}</div><div class="item-text"><div>${it.text}</div>${control}${it.note?`<textarea class="note" placeholder="請簡述違反事項">${s.note}</textarea>`:''}</div><div class="points">-${it.points}${it.repeat||it.subs?'／次':''}</div></div>`;
+    div.addEventListener('change',e=>{if(e.target.matches('[data-check]'))s.checked=e.target.checked;if(e.target.matches('[data-sub]'))s.subs[+e.target.dataset.sub]=e.target.checked;updateLive()});
+    div.addEventListener('click',e=>{if(e.target.dataset.op==='plus'){s.count++;div.querySelector('.count').textContent=s.count}if(e.target.dataset.op==='minus'){s.count=Math.max(0,s.count-1);div.querySelector('.count').textContent=s.count}updateLive()});
+    div.querySelector('.note')?.addEventListener('input',e=>s.note=e.target.value);box.appendChild(div)});updateLive()}
+function buildQuestionDetails(index){const q=data[skill][index],state=allStates[index],lines=[];state.forEach((s,i)=>{const it=s.item;if(it.subs){s.subs.forEach((v,j)=>{if(v)lines.push(`${i+1}. ${it.text}－${it.subs[j]}（-${it.points}）`)})}else if(it.repeat&&s.count>0){lines.push(`${i+1}. ${it.text} × ${s.count}（-${s.count*it.points}）${s.note?`｜${s.note}`:''}`)}else if(s.checked){lines.push(`${i+1}. ${it.text}（-${it.points}）`)}});return lines}
+
+function allDeductionEntries(){
+  const entries=[];
+  data[skill].forEach((q,qi)=>{
+    allStates[qi].forEach((s,i)=>{
+      const it=s.item;
+      if(it.subs){
+        s.subs.forEach((v,j)=>{if(v)entries.push({question:q.title,text:`${it.text}－${it.subs[j]}`,points:it.points,count:1})});
+      }else if(it.repeat&&s.count>0){
+        entries.push({question:q.title,text:it.text,points:s.count*it.points,count:s.count});
+      }else if(s.checked){
+        entries.push({question:q.title,text:it.text,points:it.points,count:1});
+      }
+    });
+  });
+  return entries;
+}
+function improvementAdvice(text){
+  const rules=[
+    [/洗手|安全衛生|碰觸|衛生/, '操作前後建立固定洗手與安全衛生檢查流程，拿取餐具時只接觸安全部位。'],
+    [/托盤|上肩/, '加強長方托盤上肩及圓托盤行走練習，固定手勢、重心與行進路線。'],
+    [/凌亂|掉落|安靜/, '每完成一個步驟立即整理工作檯，減少多餘物品並控制操作音量。'],
+    [/檯布|桌裙|美觀|間距|定位/, '使用固定基準點練習定位、間距與檯布平整度，完成後養成由遠至近巡視一次的習慣。'],
+    [/未完成|時間到/, '進行分段計時練習，先確保必要項目完成，再處理細節與美觀。'],
+    [/口語服務|介紹菜名|秀酒|服務主人/, '把服務話術與動作綁定練習，每一個服務步驟都固定說出對應口語。'],
+    [/葡萄酒|酒瓶|軟木塞|開酒器|倒酒/, '分段練習秀酒、開瓶、試酒與倒酒，特別注意酒標方向、容量及服務順序。'],
+    [/服務位置|主賓|順向/, '熟記主人、主賓位置與順向服務動線，開始前先在心中確認服務順序。'],
+    [/餐具|杯器皿|布置|擺設/, '以題目清單逐項核對餐具名稱、數量與位置，練習結束後再做一次完整點檢。'],
+    [/備品|歸回|復歸|收善/, '建立分類復歸順序：布巾、餐具、桌椅與其他器具，避免遺漏或放錯位置。']
+  ];
+  for(const [re,advice] of rules) if(re.test(text)) return advice;
+  return '針對此項重新觀看標準流程，拆成小步驟反覆練習，直到能穩定完成。';
+}
+function renderPassStatus(currentSkillDeduction){
+  const box=$('#passStatus');
+  const remaining=Math.max(0,200-currentSkillDeduction);
+  const skillName=skill==='chinese'?'中餐廳技能項':'西餐廳技能項';
+  if(currentSkillDeduction>200){
+    box.className='review-box status-fail';
+    box.innerHTML=`<div class="status-title">⚠ 本次 ${skillName} 已超過單項及格限制</div><p>本技能項扣分為 <strong>${currentSkillDeduction} 分</strong>，已超過 200 分，依規則目前屬於不及格。</p><p>至少需要再減少 <strong>${currentSkillDeduction-200} 分</strong>，才能回到單項允許範圍內。</p><p class="small">完整檢定仍需將中餐與西餐九題扣分合併，總扣分不得超過 400 分。</p>`;
+  }else{
+    box.className=currentSkillDeduction>=160?'review-box status-warn':'review-box status-pass';
+    box.innerHTML=`<div class="status-title">${currentSkillDeduction>=160?'△ 接近單項扣分上限':'✓ 本次技能項仍在單項允許範圍'}</div><p>${skillName}目前扣分 <strong>${currentSkillDeduction} 分</strong>，距離單項 200 分限制尚有 <strong>${remaining} 分</strong>空間。</p><p class="small">這只能判斷本次技能項；完整九題總扣分是否超過 400 分，仍需與另一技能項結果合併確認。</p>`;
+  }
+}
+function renderPracticeReview(){
+  const entries=allDeductionEntries().sort((a,b)=>b.points-a.points);
+  const box=$('#practiceReview');
+  if(!entries.length){
+    box.innerHTML='<h3>練習檢討</h3><p>本次沒有登記扣分項目，表現良好。仍建議維持計時練習，確認每個步驟都能穩定完成。</p>';
+    return;
+  }
+  const top=entries.slice(0,5);
+  const totalRaw=entries.reduce((s,x)=>s+x.points,0);
+  const advice=[];
+  const seen=new Set();
+  top.forEach(e=>{const a=improvementAdvice(e.text);if(!seen.has(a)){seen.add(a);advice.push({e,a})}});
+  const highestQuestion=data[skill].map((q,i)=>({title:q.title,ded:questionDeduction(i)})).sort((a,b)=>b.ded-a.ded)[0];
+  box.innerHTML=`<h3>練習檢討與改進方向</h3>
+    <p>本次主要失分集中在 <strong>${highestQuestion.title}</strong>（計入扣分 ${highestQuestion.ded} 分）。以下依扣分影響整理優先改進項目：</p>
+    ${advice.slice(0,4).map(({e,a})=>`<div class="improve-item"><strong>${e.question}｜${e.text}（本次 ${e.points} 分）</strong><span>${a}</span></div>`).join('')}
+    <p><strong>下次練習目標：</strong>先從最高扣分的 2～3 項開始修正，將這些項目減少一半；完成後再處理低分但重複發生的錯誤。</p>
+    <p class="small">本次所有勾選項目的原始扣分合計為 ${totalRaw} 分；各題實際計入仍依該題最高扣分上限計算。</p>`;
+}
+function showFinalResult(){const name=$('#studentName').value.trim()||'未填寫',evaln=$('#evaluatorName').value.trim();const totalDed=data[skill].reduce((sum,_,i)=>sum+questionDeduction(i),0);const totalScore=data[skill].reduce((sum,_,i)=>sum+questionScore(i),0);const fullScore=data[skill].length*100;const average=(totalScore/data[skill].length).toFixed(1);$('#resultMeta').innerHTML=`<p><strong>學生姓名：</strong>${name}</p><p><strong>技能項：</strong>${skill==='chinese'?'中餐廳技能項':'西餐廳技能項'}</p>${evaln?`<p><strong>檢核人：</strong>${evaln}</p>`:''}<p class="small">共完成 ${data[skill].length} 題，滿分 ${fullScore} 分。</p>`;$('#resultDeduction').textContent=`${totalDed} 分`;$('#resultFinal').textContent=`${totalScore}／${fullScore}`;$('#resultAverage').textContent=`${average} 分`;renderPassStatus(totalDed);renderPracticeReview();
+  const box=$('#resultList');box.innerHTML='';data[skill].forEach((q,i)=>{const details=buildQuestionDetails(i),section=document.createElement('div');section.className='question-summary';const raw=questionRaw(i);section.innerHTML=`<h4>${q.title}</h4><div class="qscore">計入扣分 ${questionDeduction(i)} 分（上限 ${q.max} 分）｜得分 ${questionScore(i)} 分</div>${raw>q.max?`<div class="small">原始勾選扣分 ${raw} 分，依本題上限計入 ${q.max} 分。</div>`:''}${details.length?`<ul>${details.map(x=>`<li>${x}</li>`).join('')}</ul>`:'<div class="small">本題無扣分項目</div>'}`;box.appendChild(section)});$('#scoring').classList.add('hidden');$('#result').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));t.classList.add('active');skill=t.dataset.skill});
+$('#startBtn').onclick=()=>{initializeAssessment();$('#setup').classList.add('hidden');$('#result').classList.add('hidden');$('#scoring').classList.remove('hidden')};
+$('#nextBtn').onclick=()=>{if(currentQuestionIndex<data[skill].length-1){currentQuestionIndex++;loadQuestion()}else showFinalResult()};
+$('#prevBtn').onclick=()=>{if(currentQuestionIndex>0){currentQuestionIndex--;loadQuestion()}};
+$('#editBtn').onclick=()=>{$('#result').classList.add('hidden');$('#scoring').classList.remove('hidden');currentQuestionIndex=data[skill].length-1;loadQuestion()};
+$('#restartBtn').onclick=()=>location.reload();
+</script>
+</body>
+</html>
